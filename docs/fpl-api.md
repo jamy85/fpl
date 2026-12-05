@@ -61,6 +61,18 @@ H2H variant: `leagues-h2h/{id}/standings/`.
 
 ### Requires login cookie (not probed, needs auth): `my-team/{id}/`, current-GW picks before deadline, `me/`.
 
+## Fields the projection model reads (UNVERIFIED - added 2026-12-05 without live access)
+Written from the endpoint shapes above plus the field names in common use; run
+`scripts/check_projection_fields.py` against the live API and replace this note with
+the result.
+- `event/{gw}/live/` `elements[].stats`: `minutes`, `goals_scored`, `assists`,
+  `expected_goals`, `expected_assists` (strings), `bonus`, `saves`, `yellow_cards`,
+  `total_points`; optional `starts` (fallback: 45+ minutes) and `defensive_contribution`
+  (fallback: DefCon probability 0).
+- `fixtures/`: `id`, `event`, `team_h`, `team_a`, `team_h_score`, `team_a_score`, `finished`.
+- `bootstrap-static/` elements: `status`, `chance_of_playing_next_round`; `game_config.scoring`
+  overrides the default scoring table where its keys match (see `projections/scoring.py`).
+
 ## Gotchas
 - Prices are integers in tenths (`now_cost: 60` = £6.0M). Many numeric stats arrive as **strings** ("4.4").
 - `dream-team/{gw}/` 404s until the GW is played.

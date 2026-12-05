@@ -20,3 +20,10 @@ FDR_HORIZON_GWS = 6
 PLAYER_PHOTO_URL = (
     "https://resources.premierleague.com/premierleague/photos/players/110x140/p{code}.png"
 )
+
+# Projection model (src/fpl_hub/projections). Simulations per captaincy comparison:
+# 5,000 keeps a 1-point difference in expected points well clear of noise.
+PROJECTION_SIMS = 5000
+PROJECTION_SEED = 2026
+# How many of your highest-xP starters the captaincy table compares.
+PROJECTION_CAPTAIN_CANDIDATES = 6
